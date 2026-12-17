@@ -20,28 +20,3 @@ All traffic is simulated. IP addresses come from private and documentation range
 4. After a minute or two the site appears at `https://<your-username>.github.io/<repo-name>/`.
 
 The site is plain HTML, CSS and JavaScript with no build step. It also works offline: open `index.html` straight from a USB stick.
-
-## Collecting results
-
-Students' progress saves in their own browser. From the home page they can **Download results** (a .txt file) or **Copy results** to paste into an LMS or email.
-
-To collect results centrally, create a free form endpoint (for example at formspree.io), then paste its URL into `assets/config.js`:
-
-```js
-window.SITE_CONFIG = {
-  courseName: "Network Forensics 101",
-  submitUrl: "https://formspree.io/f/your-form-id"
-};
-```
-
-A **Send to instructor** button then appears and posts each student's name, score and per-question results.
-
-## How answers are checked
-
-`assets/labs.js` stores each accepted answer only as a salted SHA-256 hash. The browser normalises what a student types (lower case, trimmed, numbers and lists tidied) and compares hashes. The answers themselves are not in this repository, so viewing the page source doesn't reveal them. A determined student could brute-force short numeric answers; for graded work, compare downloaded results with the instructor answer key.
-
-**Keep the instructor answer key out of this repository.**
-
-## Credits
-
-Fonts: Zilla Slab (Mozilla), Atkinson Hyperlegible (Braille Institute) and JetBrains Mono, all under the SIL Open Font License (see `assets/fonts`). Santa, the elves, the reindeer and Krampus come from public-domain folklore.
