@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireshark cheat sheet | The Case of the Stolen Nice List</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="sheet">
+<header class="mast slim">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html">Network Forensics 101</a>
+      <a href="index.html#exhibits">All exhibits</a>
+    </nav>
+    <h1>Wireshark cheat sheet</h1>
+    <p class="lede">Everything you need for this case on one page. Display filters go in the green bar above the packet list; press Enter to apply.</p>
+  </div>
+  <div class="tape" aria-hidden="true"><span>Field guide</span><span>Case NP-1225</span><span>Field guide</span><span>Case NP-1225</span></div>
+</header>
+<main class="wrap">
+  <div class="sheet">
+    <div class="box">
+      <h2>Filter basics</h2>
+      <table>
+        <tr><td>ip.addr == 10.12.25.150</td><td>Traffic to or from one host</td></tr>
+        <tr><td>ip.src == 10.12.25.150</td><td>Only traffic sent by it</td></tr>
+        <tr><td>tcp.port == 21</td><td>Either side uses port 21</td></tr>
+        <tr><td>!(arp or dns)</td><td>Hide noise</td></tr>
+        <tr><td>frame contains "santa"</td><td>Search raw bytes for text</td></tr>
+        <tr><td>a && b, a || b</td><td>And, or</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Addresses and names</h2>
+      <table>
+        <tr><td>arp</td><td>Who has / is at (IP to MAC)</td></tr>
+        <tr><td>arp.opcode == 2</td><td>ARP replies only</td></tr>
+        <tr><td>dhcp.option.dhcp == 5</td><td>DHCP ACK (lease granted)</td></tr>
+        <tr><td>dhcp.option.hostname</td><td>Packets that carry a hostname</td></tr>
+        <tr><td>dns.flags.response == 0</td><td>DNS questions only</td></tr>
+        <tr><td>dns.qry.name contains "frost"</td><td>Lookups for matching names</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>TCP and scanning</h2>
+      <table>
+        <tr><td>tcp.flags.syn == 1 && tcp.flags.ack == 0</td><td>Connection attempts (SYN)</td></tr>
+        <tr><td>tcp.flags.syn == 1 && tcp.flags.ack == 1</td><td>Open port answers (SYN/ACK)</td></tr>
+        <tr><td>tcp.flags.reset == 1</td><td>Resets (closed ports, aborts)</td></tr>
+        <tr><td>icmp.type == 8 / icmp.type == 0</td><td>Ping request / reply</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Applications</h2>
+      <table>
+        <tr><td>http.request</td><td>Web requests</td></tr>
+        <tr><td>http.request.method == "POST"</td><td>Form submissions, uploads, beacons</td></tr>
+        <tr><td>http.user_agent</td><td>Packets with a User-Agent</td></tr>
+        <tr><td>ftp.request.command == "PASS"</td><td>FTP passwords (cleartext!)</td></tr>
+        <tr><td>ftp.response.code == 530</td><td>FTP login failed</td></tr>
+        <tr><td>smtp.req.command == "MAIL"</td><td>Email sender (envelope)</td></tr>
+        <tr><td>imf</td><td>The email itself: headers and body</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Menus worth knowing</h2>
+      <table>
+        <tr><td>Statistics, Protocol Hierarchy</td><td>What's in this capture?</td></tr>
+        <tr><td>Statistics, Conversations</td><td>Who talked to whom, how much</td></tr>
+        <tr><td>Statistics, Endpoints</td><td>Every host, with MAC maker names</td></tr>
+        <tr><td>Right-click, Follow, TCP Stream</td><td>Read a whole conversation</td></tr>
+        <tr><td>File, Export Objects, HTTP / FTP-DATA / IMF</td><td>Save transferred files and emails</td></tr>
+        <tr><td>View, Time Display Format, UTC</td><td>Times for your report</td></tr>
+        <tr><td>Right-click field, Apply as Column</td><td>Add any field as a column</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Hash a file</h2>
+      <table>
+        <tr><td>Get-FileHash .\file.pcap</td><td>Windows PowerShell (SHA-256)</td></tr>
+        <tr><td>shasum -a 256 file.pcap</td><td>macOS</td></tr>
+        <tr><td>sha256sum file.pcap</td><td>Linux</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Decode things</h2>
+      <table>
+        <tr><td>From Base64</td><td>Text ending in = is often Base64</td></tr>
+        <tr><td>From Hex</td><td>Only 0-9 and a-f? Try hex</td></tr>
+        <tr><td>p1 × 256 + p2</td><td>FTP passive port from a 227 reply</td></tr>
+      </table>
+      <p class="small" style="margin-top:10px">Use <a href="https://gchq.github.io/CyberChef/">CyberChef</a>: drag an operation into the Recipe, paste text into Input.</p>
+    </div>
+    <div class="box">
+      <h2>tshark (command line)</h2>
+      <table>
+        <tr><td>tshark -r f.pcap -Y "dns"</td><td>Apply a display filter</td></tr>
+        <tr><td>tshark -r f.pcap -T fields -e ip.src -e dns.qry.name -Y dns</td><td>Print chosen fields</td></tr>
+        <tr><td>tshark -r f.pcap -qz conv,tcp</td><td>Conversation table</td></tr>
+        <tr><td>tshark -r f.pcap --export-objects http,out</td><td>Export files to folder out</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><p><a href="index.html">Back to the case</a></p></div></footer>
+</body>
+</html>

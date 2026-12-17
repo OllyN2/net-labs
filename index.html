@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Case of the Stolen Nice List | Network Forensics Labs</title>
+<meta name="description" content="Beginner network forensics labs: six holiday-themed packet captures to investigate in Wireshark.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#exhibits">Skip to the exhibits</a>
+<header class="mast">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html">Network Forensics 101</a>
+      <a href="#exhibits">Exhibits</a>
+      <a href="cheatsheet.html">Cheat sheet</a>
+      <a href="#notes">Your results</a>
+    </nav>
+    <h1>The Case of the Stolen Nice List</h1>
+    <p class="lede">A week before Christmas, someone broke into the North Pole workshop network. You have six packet captures and a copy of Wireshark. Work out who got in, how they did it, and what they took.</p>
+    <dl class="casefacts">
+      <div><dt>Case number</dt><dd>NP-1225</dd></div>
+      <div><dt>Network</dt><dd>10.12.25.0/24</dd></div>
+      <div><dt>Date of incident</dt><dd>18 Dec 2026 (UTC)</dd></div>
+      <div><dt>Victim</dt><dd>Santa's workshop</dd></div>
+    </dl>
+  </div>
+  <div class="tape" aria-hidden="true"><span>Evidence: handle with care</span><span>Case NP-1225</span><span>Evidence: handle with care</span><span>Case NP-1225</span></div>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="start-h">
+    <h2 id="start-h">Before you start</h2>
+    <ol class="steps">
+      <li><strong>Install Wireshark</strong><p>Free for Windows, macOS and Linux from <a href="https://www.wireshark.org/download.html">wireshark.org</a>. Any 4.x version works.</p></li>
+      <li><strong>Download an exhibit</strong><p>Each exhibit page has its PCAP file and SHA-256 hash. Check the hash before you start.</p></li>
+      <li><strong>Switch Wireshark to UTC</strong><p>View, Time Display Format, UTC Date and Time of Day. Every time in this case is UTC.</p></li>
+      <li><strong>Answer the questions</strong><p>Each answer is checked as you go. Stuck? Open the hint. Progress saves in this browser.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="exhibits" aria-labelledby="ex-h">
+    <h2 id="ex-h">Exhibits</h2>
+    <p class="muted">Exhibit 0 is the guided demo you'll do together. Exhibits 1 to 5 tell the story in order; 5 is the hardest. Finish with the case file.</p>
+    <div class="exhibits" id="exhibits-grid"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="notes-h">
+    <h2 id="notes-h">Your results</h2>
+    <div class="notes" id="notes">
+      <div>
+        <label for="inv-name">Your name</label>
+        <input type="text" id="inv-name" autocomplete="name" placeholder="First and last name">
+        <p class="small muted" style="margin-top:8px">Your name goes on the results file. Nothing leaves this browser unless you send it.</p>
+        <div class="btnrow">
+          <button class="btn" id="dl" type="button">Download results</button>
+          <button class="btn ghost" id="cp" type="button">Copy results</button>
+          <button class="btn red" id="submit" type="button" hidden>Send to instructor</button>
+        </div>
+        <div class="btnrow"><button class="btn ghost small" id="reset" type="button">Erase my progress</button></div>
+      </div>
+      <table class="scoretable"><tbody id="scores"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Every packet in these exhibits is simulated. Addresses come from private and documentation ranges, domains end in .internal or .example, and the "malware" is a plain text file. Santa, the elves, the reindeer and Krampus come from public-domain folklore.</p>
+    <p><a href="cheatsheet.html">Wireshark cheat sheet</a> / <a href="https://www.wireshark.org/docs/wsug_html_chunked/">Wireshark User's Guide</a> / <a href="https://gchq.github.io/CyberChef/">CyberChef</a></p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
